@@ -78,6 +78,9 @@ const nextConfig = {
       ['/newsletter', '/#iscriviti-newsletter'],
       // Il link della convocazione spedita ai soci: la pagina non c'è più.
       ['/associazione/assemblea-2026', '/associazione/statuto'],
+      // Il modulo di carta della stagione 2025-2026, tolto a novembre 2026:
+      // chi ha il link salvato trova la pagina per iscriversi, non un 404.
+      ['/docs/modulo-adesione-socio.pdf', '/associazione/come-associarsi#adesione'],
     ].map(([source, destination]) => ({ source, destination, statusCode: 301 }));
   },
 };

@@ -1,4 +1,4 @@
-import { ArrowLeft, CalendarCheck, Download, Heart, Smartphone, Ticket } from 'lucide-react';
+import { ArrowLeft, CalendarCheck, Heart, Smartphone, Ticket } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -14,7 +14,9 @@ export const metadata: Metadata = {
 export default async function ComeAssociarsiPage() {
   // Campagna associativa (dashboard, Sito Web → Impostazioni): quando è chiusa
   // non si offre nessuna strada per iscriversi né per rinnovare — né online né
-  // col modulo di carta — e lo si dice, invece di lasciare una sezione monca.
+  // in cassa — e lo si dice, invece di lasciare una sezione monca. Il modulo di
+  // carta in PDF non si scarica più dal sito (era quello della stagione
+  // 2025-2026, con dati ormai vecchi): il vecchio indirizzo rimanda qui.
   const { campagnaSoci } = await fetchImpostazioni();
 
   return (
@@ -62,16 +64,8 @@ export default async function ComeAssociarsiPage() {
 
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-cinema-text-muted">
                 Preferisci di persona? L&apos;adesione si fa anche <strong>in cassa</strong>, durante i
-                weekend di spettacolo: nel modulo online puoi scegliere di pagare lì, oppure scaricare
-                il modulo cartaceo e portarlo già compilato.
+                weekend di spettacolo; e se ti iscrivi online puoi comunque scegliere di pagare lì.
               </p>
-              <a
-                href="/docs/modulo-adesione-socio.pdf"
-                download
-                className="mt-4 inline-flex items-center gap-2 rounded-lg border border-cinema-border-strong px-5 py-2.5 font-utility text-sm font-semibold uppercase tracking-wider text-cinema-text-muted transition-colors hover:border-cinema-ticket-ink hover:text-cinema-ticket-ink"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" /> Scarica il modulo (PDF)
-              </a>
             </>
           ) : (
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-cinema-text-muted">
