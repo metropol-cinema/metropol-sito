@@ -214,7 +214,7 @@ la messa in produzione — è una scelta da fare a mente fredda.
 `/` (hero + settimana) · `/programmazione` (per giorno) ·
 `/film/[id]` · `/prossimamente` (solo film marcati, vedi sotto) · `/venerdi` (rassegna del venerdì, filtro
 automatico) · `/cinecompleanni` (promozione, vedi sotto) · `/associazione` (hub con card) e sottopagine `/chi-siamo`,
-`/storia`, `/come-associarsi` (modulo PDF in `public/docs/`),
+`/storia`, `/come-associarsi` (niente più modulo PDF: quello 2025-2026 tolto a nov 2026, il suo indirizzo rimanda qui),
 `/diventa-volontario`, `/statuto` (testo in `content.ts` accanto alla pagina) ·
 `/corsi` e `/corsi/[slug]` (corsi di cinema, vedi sotto) ·
 `/info` · `/accessibilita` (vedi sotto) (statiche; le sottopagine
