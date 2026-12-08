@@ -94,81 +94,14 @@ export type Concerto = SerataBase & {
   };
 };
 
-export const SERATA_21_NOVEMBRE: Serata = {
-  slug: '21-novembre',
-  titolo: 'Nulla è successo · Il disappunto',
-  etichetta: 'Serata speciale',
-  fascia: 'due film girati da ragazzi di Villafranca, «Nulla è successo» e «Il disappunto».',
-  bottone: 'Scopri la serata',
-  presentazione: [
-    'Cristian Levantino ed Edoardo Rossi, due ragazzi di Villafranca, hanno girato un mediometraggio, e sabato 21 novembre lo presentano in sala insieme al cortometraggio del loro amico Davide Ronzio.',
-    'La serata non è organizzata dall’Associazione: il Metropol la sostiene e le apre la sala, perché il cinema fatto qui merita di essere visto qui.',
-  ],
-  pubblicaDal: '2026-11-16T00:00:00+01:00',
-  inizio: '2026-11-21T21:00:00+01:00',
-  fine: '2026-11-22T00:00:00+01:00',
-  ingresso: 'Ingresso libero',
-  films: [
-    {
-      id: 'nulla-e-successo',
-      titolo: 'Nulla è successo',
-      formato: 'Mediometraggio',
-      anno: 2026,
-      durataMinuti: 29,
-      locandina: { src: '/serate/21-novembre/locandina-nulla-e-successo.webp', width: 971, height: 1197 },
-      testo: [
-        'Una notte. Una strada di montagna. Due sconosciuti.',
-        'A volte basta un istante perché tutto cambi.',
-      ],
-      crediti: [
-        { ruolo: 'Regia', nomi: 'Cristian Levantino ed Edoardo Rossi' },
-        { ruolo: 'Con', nomi: 'Jacopo Iebba, Claudio Gasperini e Gaia Marangoni' },
-        { ruolo: 'Sceneggiatura', nomi: 'Cristian Levantino, Edoardo Rossi e Mattia Rosolen' },
-        { ruolo: 'Fotografia', nomi: 'Chiara Coghi' },
-        { ruolo: 'Operatori', nomi: 'Alessio Fornasier ed Enea Rovaglia' },
-        { ruolo: 'Montaggio', nomi: 'Cristian Levantino ed Edoardo Rossi' },
-        { ruolo: 'Suono', nomi: 'Leonardo Campioni e Marco Santoro' },
-        { ruolo: 'Colorist', nomi: 'Pietro Della Giustina' },
-        { ruolo: 'Trucco', nomi: 'Gaia Marangoni' },
-        { ruolo: 'Backstage', nomi: 'Nicola Maccarini' },
-        { ruolo: 'Produzione', nomi: 'way2DREAM' },
-      ],
-      youtubeId: '5xuqCpidbUY',
-      fotogramma: '/serate/21-novembre/nulla-e-successo.webp',
-      instagram: { account: 'way2dream.prod', url: 'https://www.instagram.com/way2dream.prod/' },
-    },
-    {
-      id: 'il-disappunto',
-      titolo: 'Il disappunto',
-      formato: 'Cortometraggio',
-      anno: 2026,
-      riconoscimento: 'Selezione ufficiale Underground Film Festival',
-      locandina: { src: '/serate/21-novembre/locandina-il-disappunto.webp', width: 862, height: 1078 },
-      testo: [
-        'Un asteroide è in rotta di collisione con la Terra. Nell’ultimo giorno sul pianeta Eva, una donna con una lunga carriera politica alle spalle, aspetta un servizio esclusivo che le promette una morte «dignitosa» prima dell’impatto.',
-        'Ma l’arrivo di una sconosciuta in fuga trasforma gli ultimi momenti di vita in uno scontro sul diritto di scegliere.',
-      ],
-      crediti: [
-        { ruolo: 'Scritto e diretto da', nomi: 'Davide Ronzio' },
-        { ruolo: 'Con', nomi: 'Valentina Econimo, Giorgia Ciavardini e Mario Volpe' },
-        { ruolo: 'Soggetto', nomi: 'Davide Ronzio, Federico Ferri e Roberto Bocchi' },
-        { ruolo: 'Aiuto regia', nomi: 'Roberto Bocchi' },
-        { ruolo: 'Fotografia', nomi: 'Davide Ronzio, con Roberto Bocchi' },
-        { ruolo: 'Operatori', nomi: 'Chiara Goffi, Giuseppe Sanzeri e Nicolò Saran' },
-        { ruolo: 'Scenografia', nomi: 'Federico Ferri' },
-        { ruolo: 'Segretario di edizione', nomi: 'Federico Ferri' },
-        { ruolo: 'Fonico', nomi: 'Cristian Levantino' },
-        { ruolo: 'Effetti visivi', nomi: 'Alice Pancari' },
-      ],
-      youtubeId: 'plZp1Mw-dHs',
-      fotogramma: '/serate/21-novembre/il-disappunto.webp',
-      instagram: { account: 'davide.ronzio', url: 'https://www.instagram.com/davide.ronzio/' },
-    },
-  ],
-};
-
-/** Tutte le serate, per la fascia in home e la sitemap. */
-export const SERATE: SerataBase[] = [SERATA_21_NOVEMBRE];
+/**
+ * Tutte le serate, per la fascia in home e la sitemap. Vuoto dall'8 dicembre
+ * 2026, quando le serate passate sono state tolte. Per la prossima: un oggetto
+ * qui sopra e la sua pagina in `app/serate/<slug>/`. I modelli stanno nella
+ * storia git: la serata del 21 novembre 2026 per i film, il concerto dell'8
+ * dicembre 2026 per la musica.
+ */
+export const SERATE: SerataBase[] = [];
 
 /** In produzione la serata si vede solo da `pubblicaDal`; altrove sempre. */
 export function serataPubblicata(serata: SerataBase, adesso = new Date()): boolean {

@@ -81,8 +81,9 @@ const nextConfig = {
       // Il modulo di carta della stagione 2025-2026, tolto a novembre 2026:
       // chi ha il link salvato trova la pagina per iscriversi, non un 404.
       ['/docs/modulo-adesione-socio.pdf', '/associazione/come-associarsi#adesione'],
-      // Il concerto del Movie Trio dell'8 dicembre 2026, tolto a serata finita:
-      // chi arriva da un link già condiviso trova la home, non un 404.
+      // Le serate speciali passate (21 novembre e 8 dicembre 2026), tolte l'8
+      // dicembre: chi arriva da un link già condiviso trova la home, non un 404.
+      ['/serate/21-novembre/:path*', '/'],
       ['/serate/8-dicembre/:path*', '/'],
     ].map(([source, destination]) => ({ source, destination, statusCode: 301 }));
   },
