@@ -49,9 +49,23 @@ export function isProiezioneBambini(startsAtIso: string): boolean {
   return (giorno === 'Sat' || giorno === 'Sun') && minuti >= INIZIO_FASCIA && minuti <= FINE_FASCIA;
 }
 
-/** Le proiezioni di un film che si possono scegliere per un CineCompleanno. */
+/**
+ * Un prezzo «Intero» dice che il film non è per bambini, anche se l'orario lo
+ * farebbe pensare: i film per bambini hanno solo prezzi ridotti (Under 18,
+ * Socio, Ridotto generico a 6 €), mentre per esempio Dune al pomeriggio del
+ * sabato ha l'Intero a 7,50 €. Si guarda il tipo `I` di Cinebot e, per le
+ * proiezioni coi prezzi scritti a mano, anche l'etichetta.
+ */
+function haPrezzoIntero(showtime: PublicShowtime): boolean {
+  return showtime.prices.some((p) => p.type === 'I' || /^\s*intero\b/i.test(p.label));
+}
+
+/**
+ * Le proiezioni di un film che si possono scegliere per un CineCompleanno:
+ * nella fascia oraria e senza un Intero. Senza prezzi non si sa: vale l'orario.
+ */
 export function proiezioniBambini(showtimes: PublicShowtime[]): PublicShowtime[] {
-  return showtimes.filter((s) => isProiezioneBambini(s.startsAt));
+  return showtimes.filter((s) => isProiezioneBambini(s.startsAt) && !haPrezzoIntero(s));
 }
 
 /** Giorno in Europe/Rome come `YYYY-MM-DD`. */
