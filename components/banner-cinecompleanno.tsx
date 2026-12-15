@@ -26,7 +26,8 @@ function offerta(showtimes: PublicShowtime[]): string {
 
 /**
  * Il banner del CineCompleanno nella scheda del film. Compare da solo se il film
- * ha una proiezione per bambini (`isProiezioneBambini`): altrimenti non c'è.
+ * ha una proiezione per bambini (`proiezioniBambini`: orario e niente Intero):
+ * altrimenti non c'è.
  *
  * Zona scura: porta i colori della locandina, che su un fondo chiaro si
  * spegnerebbero, e deve restare uguale in tutti i temi.
