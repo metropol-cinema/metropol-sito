@@ -26,6 +26,11 @@ export interface PublicCourse {
   venue: string | null;
   /** In centesimi; null = non si paga online. */
   priceCents: number | null;
+  /**
+   * Prezzo per i soci, in centesimi; null = stesso prezzo per tutti. Può
+   * mancare del tutto se il gestionale è più vecchio di questo campo.
+   */
+  memberPriceCents?: number | null;
   infoFormUrl: string | null;
   paypalUrl: string | null;
   /** Finestra in cui la voce "Corsi" compare nel menu (date `YYYY-MM-DD`). */

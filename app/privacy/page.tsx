@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 /** Ultima revisione del testo. Va aggiornata quando cambia qualcosa di sostanziale. */
-const AGGIORNATA_IL = '29 ottobre 2026';
+const AGGIORNATA_IL = '19 dicembre 2026';
 
 /**
  * Cosa resta sul dispositivo di chi legge. Sono quattro voci in croce perché il
@@ -273,14 +273,26 @@ export default function PrivacyPage() {
             Se ti iscrivi a un corso
           </h2>
           <p className="mt-4 leading-relaxed text-cinema-text-muted">
-            Il pagamento avviene sulle pagine di Stripe: nome, email e dati della
-            carta li raccoglie e li custodisce Stripe, il sito non li vede e non
-            li conserva. A noi torna l&apos;iscrizione — chi sei, a quale corso, se
-            hai pagato — e ci serve per organizzare il corso e per gli obblighi
-            fiscali e contabili dell&apos;associazione. Le basi giuridiche sono
-            l&apos;esecuzione del contratto (art. 6.1.b) e gli obblighi di legge
-            (art. 6.1.c); i documenti contabili si conservano dieci anni, come
-            impone il codice civile.
+            Il modulo del corso ti chiede nome, cognome ed email, e se vuoi un
+            numero di telefono. Il telefono lo usiamo <strong>solo</strong> per
+            avvisarti se una lezione salta o cambia orario: niente newsletter,
+            niente pubblicità, e lo cancelliamo trenta giorni dopo l&apos;ultima
+            lezione. Se scegli il prezzo per i soci, controlliamo sul nostro
+            libro soci che la tessera della stagione ci sia; il controllo lo
+            fanno solo le persone dell&apos;associazione che gestiscono i corsi,
+            mai il sito.
+          </p>
+          <p className="mt-4 leading-relaxed text-cinema-text-muted">
+            Il pagamento avviene sulle pagine di Stripe: i dati della carta li
+            raccoglie e li custodisce Stripe, il sito non li vede e non li
+            conserva. A Stripe passiamo solo la tua email, per la ricevuta. A noi
+            torna l&apos;iscrizione — chi sei, a quale corso, se hai pagato — e ci
+            serve per organizzare il corso e per gli obblighi fiscali e contabili
+            dell&apos;associazione. Le basi giuridiche sono l&apos;esecuzione del
+            contratto (art. 6.1.b) e gli obblighi di legge (art. 6.1.c); i
+            documenti contabili si conservano dieci anni, come impone il codice
+            civile. Se compili il modulo e poi non paghi, i tuoi dati li
+            cancelliamo dopo sette giorni.
           </p>
         </section>
 

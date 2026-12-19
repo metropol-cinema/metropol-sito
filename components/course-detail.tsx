@@ -31,6 +31,13 @@ function lessonWhen(startsAt: string | null): string | null {
  */
 export function CourseDetail({ course }: { course: PublicCourse }) {
   const price = formatCoursePrice(course.priceCents);
+  // Il prezzo soci si mostra solo se è davvero uno sconto.
+  const memberPrice =
+    course.priceCents != null &&
+    course.memberPriceCents != null &&
+    course.memberPriceCents < course.priceCents
+      ? formatCoursePrice(course.memberPriceCents)
+      : null;
 
   return (
     <article>
@@ -125,8 +132,10 @@ export function CourseDetail({ course }: { course: PublicCourse }) {
           )}
         </div>
 
-        {/* Iscrizione: resta a portata di mano mentre si scorre il programma. */}
-        <aside className="lg:sticky lg:top-28 lg:self-start">
+        {/* Iscrizione. Non più «sticky» dal modulo di adesione (dic 2026): un
+            riquadro fisso più alto dello schermo nasconde il bottone di invio
+            finché non finisce il programma. */}
+        <aside className="lg:self-start">
           <section
             aria-labelledby="iscrizione-titolo"
             className="rounded-2xl border border-cinema-border bg-cinema-surface p-6"
@@ -138,6 +147,11 @@ export function CourseDetail({ course }: { course: PublicCourse }) {
             {price && (
               <p className="mt-3 font-display text-4xl font-black text-cinema-text">{price}</p>
             )}
+            {memberPrice && (
+              <p className="mt-1 font-utility text-sm font-semibold uppercase tracking-wider text-cinema-ticket-ink">
+                {memberPrice} per i soci
+              </p>
+            )}
 
             <div className="mt-5 space-y-3">
               {course.soldOut ? (
@@ -146,7 +160,14 @@ export function CourseDetail({ course }: { course: PublicCourse }) {
                   con il modulo qui sotto: se si libera un posto ti avvisiamo.
                 </p>
               ) : (
-                price && <CourseEnroll slug={course.slug} price={price} />
+                course.priceCents != null &&
+                course.priceCents > 0 && (
+                  <CourseEnroll
+                    slug={course.slug}
+                    priceCents={course.priceCents}
+                    memberPriceCents={course.memberPriceCents}
+                  />
+                )
               )}
 
               {course.paypalUrl && !course.soldOut && (
