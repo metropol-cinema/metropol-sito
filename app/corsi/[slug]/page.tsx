@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { CourseDetail } from '@/components/course-detail';
+import { testoPiano } from '@/components/course-text';
 import { fetchCorsi } from '@/lib/corsi-client';
 
 export const revalidate = 600;
@@ -22,7 +23,9 @@ export async function generateMetadata({
   return {
     title: course.title,
     description:
-      course.subtitle ?? course.description?.slice(0, 160) ?? `${course.title} al Cinema Metropol.`,
+      course.subtitle ??
+      (course.description ? testoPiano(course.description).slice(0, 160) : null) ??
+      `${course.title} al Cinema Metropol.`,
   };
 }
 

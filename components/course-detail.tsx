@@ -1,7 +1,8 @@
-import { CalendarDays, ExternalLink, MapPin } from 'lucide-react';
+import { ArrowDown, CalendarDays, ExternalLink, MapPin } from 'lucide-react';
 import Image from 'next/image';
 
 import { CourseEnroll } from '@/components/course-enroll';
+import { CourseText } from '@/components/course-text';
 import { formatCoursePrice, type PublicCourse } from '@/lib/corsi-client';
 
 /** "mercoledì 21 gennaio · 20:45", o null se la data non c'è ancora. */
@@ -77,18 +78,24 @@ export function CourseDetail({ course }: { course: PublicCourse }) {
               {course.venue}
             </p>
           )}
+          {/* Sul telefono il modulo sta dopo tutto il testo e il programma: chi
+              arriva dal QR del volantino deve poterci andare con un tocco. Da
+              lg in su il riquadro è già accanto, e il bottone non serve. */}
+          {price && !course.soldOut && (
+            <a
+              href="#iscrizione-titolo"
+              className="mt-7 inline-flex items-center gap-2 rounded-lg bg-cinema-ticket px-5 py-3 font-utility text-sm font-bold uppercase tracking-wider text-cinema-on-ticket transition-colors hover:bg-cinema-ticket-hover lg:hidden"
+            >
+              Iscriviti
+              <ArrowDown className="h-4 w-4" aria-hidden="true" />
+            </a>
+          )}
         </div>
       </header>
 
       <div className="container grid gap-10 py-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
         <div className="min-w-0">
-          {course.description && (
-            <div className="max-w-2xl space-y-4 text-base leading-relaxed text-cinema-text-muted">
-              {course.description.split(/\n{2,}/).map((par) => (
-                <p key={par.slice(0, 40)}>{par}</p>
-              ))}
-            </div>
-          )}
+          {course.description && <CourseText text={course.description} />}
 
           {course.lessons.length > 0 && (
             <section className="mt-12">
@@ -140,7 +147,7 @@ export function CourseDetail({ course }: { course: PublicCourse }) {
             aria-labelledby="iscrizione-titolo"
             className="rounded-2xl border border-cinema-border bg-cinema-surface p-6"
           >
-            <h2 id="iscrizione-titolo" className="text-xl font-bold text-cinema-text">
+            <h2 id="iscrizione-titolo" className="scroll-mt-28 text-xl font-bold text-cinema-text">
               Iscriviti
             </h2>
 
