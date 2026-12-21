@@ -2,6 +2,7 @@ import { Clock, MapPin, Ticket } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
+import { FasciaCorso } from '@/components/fascia-corso';
 import { FasciaSerata } from '@/components/fascia-serata';
 import { FilmRow } from '@/components/film-row';
 import { HeroCarousel } from '@/components/hero-carousel';
@@ -11,6 +12,7 @@ import { HeroUpcoming } from '@/components/hero-upcoming';
 import { InvitoSoci } from '@/components/invito-soci';
 import { MediaSlide } from '@/components/media-slide';
 import { LoadError } from '@/components/page-header';
+import { fetchCorsi, inMenuWindow } from '@/lib/corsi-client';
 import { fetchImpostazioni } from '@/lib/impostazioni-client';
 import {
   addDaysToKey,
@@ -211,7 +213,14 @@ export default async function HomePage() {
   }
 
   const { weekFilms, upcomingFilms } = splitWeekUpcoming(films);
-  const [timeline, impostazioni] = await Promise.all([fetchSlideshow(), fetchImpostazioni()]);
+  const [timeline, impostazioni, corsi] = await Promise.all([
+    fetchSlideshow(),
+    fetchImpostazioni(),
+    // fetchCorsi non lancia mai: ritorna [] se l'API non risponde.
+    fetchCorsi(),
+  ]);
+  // Stessa finestra della voce «Corsi» nel menu; a posti esauriti non si invita.
+  const corsiInEvidenza = corsi.filter((c) => inMenuWindow(c) && !c.soldOut);
   const specs = planHero(
     timeline && timeline.length > 0 ? timeline : DEFAULT_TIMELINE,
     weekFilms,
@@ -260,6 +269,11 @@ export default async function HomePage() {
       {/* Serata speciale fuori da Cinebot: dalla data di pubblicazione a fine serata. */}
       {SERATE.filter((serata) => serataInEvidenza(serata)).map((serata) => (
         <FasciaSerata key={serata.slug} serata={serata} />
+      ))}
+
+      {/* Corso di cinema: dalla dashboard, nella finestra in cui è nel menu. */}
+      {corsiInEvidenza.map((course) => (
+        <FasciaCorso key={course.slug} course={course} />
       ))}
 
       {/* «Diventa socio» a campagna aperta. Non quando l'hero è `HeroClosed`,
